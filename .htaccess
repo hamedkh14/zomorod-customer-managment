@@ -1,0 +1,10 @@
+Options -MultiViews -Indexes
+RewriteEngine On
+
+# جلوگیری از دسترسی مستقیم به پوشه‌های حساس سیستم
+RewriteRule ^(config|core|controllers|models|views)/ - [F,L]
+
+# هدایت تمام درخواست‌ها به فایل اصلی سیستم
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
